@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EchoLecture — STACK 2026 Semifinal Proposal</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 25mm;
+      @bottom-right {
+        content: counter(page);
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 9pt;
+        color: #444444;
+      }
+      @bottom-left {
+        content: "EchoLecture | STACK 2026 by GDGoC ITB — Semifinal Proposal";
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 8.5pt;
+        color: #555555;
+      }
+    }
+
+    @page :first {
+      @bottom-right { content: none; }
+      @bottom-left { content: none; }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #111111;
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      font-size: 11pt;
+      line-height: 1.15;
+    }
+
+    /* Cover Page (Excluded from 10-page content limit) */
+    .cover {
+      height: 245mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      border-top: 3px solid #000000;
+      border-bottom: 3px solid #000000;
+      padding: 18mm 0;
+    }
+
+    .cover-top {
+      font-size: 10pt;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #333333;
+      font-weight: 600;
+    }
+
+    .cover-center {
+      margin: auto 0;
+    }
+
+    .cover-kicker {
+      font-size: 10.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+      color: #222222;
+    }
+
+    .cover-title {
+      font-size: 26pt;
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 0 0 12px 0;
+      color: #000000;
+    }
+
+    .cover-subtitle {
+      font-size: 13pt;
+      font-weight: 400;
+      line-height: 1.35;
+      color: #222222;
+      margin: 0 0 24px 0;
+    }
+
+    .cover-rule {
+      width: 64px;
+      height: 2.5px;
+      background: #000000;
+      margin: 18px 0 24px 0;
+    }
+
+    .cover-meta {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.5pt;
+      line-height: 1.35;
+    }
+
+    .cover-meta td {
+      border: 1px solid #000000;
+      padding: 8px 10px;
+      vertical-align: top;
+    }
+
+    .cover-meta td.label {
+      width: 30%;
+      font-weight: 700;
+      background: #f3f3f3;
+    }
+
+    .cover-footer {
+      font-size: 9.5pt;
+      color: #444444;
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #cccccc;
+      padding-top: 8px;
+    }
+
+    /* Section Headings */
+    h1 {
+      font-size: 15pt;
+      font-weight: 800;
+      margin: 18px 0 8px 0;
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid #000000;
+      color: #000000;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h1.first-section {
+      margin-top: 0;
+    }
+
+    h2 {
+      font-size: 11.5pt;
+      font-weight: 700;
+      margin: 12px 0 5px 0;
+      color: #000000;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 8px 0;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 4px 0 10px 0;
+      padding-left: 18px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    /* Tables */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px 0;
+      font-size: 9.5pt;
+      line-height: 1.25;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    table.data-table th {
+      background: #efefef;
+      color: #000000;
+      font-weight: 700;
+      text-align: left;
+      border: 1px solid #000000;
+      padding: 6px 8px;
+    }
+
+    table.data-table td {
+      border: 1px solid #333333;
+      padding: 6px 8px;
+      vertical-align: top;
+    }
+
+    /* Simple B&W Callout Box */
+    .callout {
+      border: 1px solid #000000;
+      border-left: 3.5px solid #000000;
+      background: #fafafa;
+      padding: 8px 11px;
+      margin: 8px 0 12px 0;
+      font-size: 10pt;
+      line-height: 1.25;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .diagram-box {
+      border: 1px solid #000000;
+      padding: 10px;
+      margin: 8px 0 12px 0;
+      background: #ffffff;
+      text-align: center;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .diagram-caption {
+      font-size: 9pt;
+      color: #333333;
+      margin-top: 6px;
+      font-style: italic;
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    .mono {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 9.5pt;
+    }
+
+    .small-note {
+      font-size: 9.5pt;
+      color: #333333;
+    }
+
+    .decl-box {
+      border: 1.5px dashed #000000;
+      padding: 20px;
+      margin-top: 14px;
+      background: #fafafa;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= COVER PAGE (EXCLUDED FROM 10-PAGE CONTENT LIMIT) ================= -->
+  <section class="cover">
+    <div class="cover-center">
+      <div class="cover-kicker">Semifinal Phase Proposal</div>
+      <h1 class="cover-title" style="border:none; padding:0; font-size:27pt;">EchoLecture</h1>
+      <p class="cover-subtitle">
+        Real-Time Multimodal Lecture Co-Pilot for Accessible and Collaborative Campus Learning
+      </p>
+      <div class="cover-rule"></div>
+
+      <table class="cover-meta">
+        <tr>
+          <td class="label">Selected Case</td>
+          <td>Case 1: Smarter Campus and Learning</td>
+        </tr>
+        <tr>
+          <td class="label">Team Name</td>
+          <td>Ini di isi apa?</td>
+        </tr>
+        <tr>
+          <td class="label">Team Members</td>
+          <td>
+            <strong>Syah Albani</strong> (Team Leader)<br />
+            <strong>Irfan Zidni</strong><br />
+            <strong>Chumairo Sari Dewi Kusuma</strong>
+          </td>
+        </tr>
+        <tr>
+          <td class="label">Event Theme</td>
+          <td>Agent of the Ocean: Vibing Beyond the Code</td>
+        </tr>
+        <tr>
+          <td class="label">Submission Date</td>
+          <td>November 2026</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 1: PROJECT AND TEAM IDENTITY ================= -->
+  <h1 class="first-section">1. Project and Team Identity</h1>
+
+  <p>
+    <strong>EchoLecture</strong> is a real-time web application developed for <strong>STACK 2026 by GDGoC ITB</strong>
+    under <strong>Case 1: Smarter Campus and Learning</strong>. It addresses classroom accessibility barriers and
+    high cognitive load during fast-paced university lectures by turning live lecturer speech into structured,
+    slide-anchored summaries, visual flowcharts, and timestamped review quizzes.
+  </p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:26%;">Member Name</th>
+        <th style="width:24%;">Role</th>
+        <th style="width:50%;">Core Responsibilities</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Syah Albani</strong></td>
+        <td>Team Leader &amp; Full-Stack Lead</td>
+        <td>System architecture, Next.js frontend/backend integration, Supabase PostgreSQL/Realtime/Storage setup, and Final Day release coordination.</td>
+      </tr>
+      <tr>
+        <td><strong>Irfan Zidni</strong></td>
+        <td>AI &amp; Speech Pipeline Engineer</td>
+        <td>Streaming speech-to-text integration (Deepgram Nova-2 &amp; Web Speech API), phonetic/LLM technical auto-correction, slide-matching heuristics, and Gemini prompt engineering.</td>
+      </tr>
+      <tr>
+        <td><strong>Chumairo Sari Dewi Kusuma</strong></td>
+        <td>UI/UX, Accessibility &amp; Validation Lead</td>
+        <td>Inclusive interface design for DHH and ADHD learners (Calm Mode, Bionic Reading, visual alerts), user interviews, validation protocol design, and documentation.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ================= SECTION 2: PROBLEM AND USER ANALYSIS ================= -->
+  <h1>2. Problem and User Analysis</h1>
+
+  <h2>2.1 Problem Context</h2>
+  <p>
+    In modern university STEM and technical classrooms, lecturers frequently deliver dense conceptual explanations
+    faster than students can simultaneously listen, read text-heavy presentation slides, and write structured notes.
+    When students focus on copying slide definitions or formulas, they miss critical verbal explanations, edge cases,
+    and exam emphasis cues. Conversely, focusing solely on spoken audio leaves learners with fragmented notes and
+    unresolved conceptual gaps that accumulate across the semester.
+  </p>
+
+  <h2>2.2 Target Users</h2>
+  <ul>
+    <li><strong>Deaf and Hard-of-Hearing (DHH) Students:</strong> Require reliable, formatted real-time captions coupled with visual emphasis indicators (e.g., exam hints) anchored to the active lecture slide rather than raw, scrolling walls of text.</li>
+    <li><strong>Neurodivergent Students with ADHD:</strong> Experience severe split-attention fatigue and visual overload when switching between dense slides, raw transcripts, and personal note editors.</li>
+    <li><strong>General Undergraduates in Fast-Paced Technical Courses:</strong> Need structured bilingual (Indonesian–English technical terminology) summaries, quick conceptual diagrams, and targeted post-lecture review without re-watching full recordings.</li>
+  </ul>
+
+  <h2>2.3 Supporting Observations and Evidence</h2>
+  <p>
+    Cognitive Load Theory establishes that forcing learners to split visual and auditory attention across unintegrated
+    sources degrades working memory and comprehension (Sweller, Ayres, &amp; Kalyuga, 2011). Educational accessibility
+    studies further demonstrate that unformatted real-time Automatic Speech Recognition (ASR) captions increase
+    cognitive fatigue because learners must manually map continuous text back to visual slides (Wald, 2006).
+  </p>
+  <p>
+    Complementing the literature, our team conducted classroom observations and informal interviews with
+    <strong>12 undergraduate peers</strong>. Respondents consistently reported difficulty keeping up during
+    slide-heavy lectures and estimated spending <strong>30–45 minutes after each class</strong> reconstructing
+    missed verbal explanations from friends or raw recordings.
+  </p>
+
+  <h2>2.4 Analysis of Existing Alternatives</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:19%;">Solution</th>
+        <th style="width:27%;">Strengths</th>
+        <th style="width:30%;">Limitations in Live Lectures</th>
+        <th style="width:24%;">EchoLecture Advantage</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Otter.ai / Live Captions</strong></td>
+        <td>Fast real-time speech-to-text transcription and speaker logs.</td>
+        <td>Outputs an unformatted wall of text disconnected from slides; struggles with bilingual ID–EN CS jargon.</td>
+        <td>Anchors concise bullet cards to slides + dual-layer technical STT auto-correction.</td>
+      </tr>
+      <tr>
+        <td><strong>Google NotebookLM</strong></td>
+        <td>Strong document synthesis, study guides, and audio overviews.</td>
+        <td>Operates post-lecture after manual file uploads; no live shared room or live slide tracking.</td>
+        <td>Real-time shared classroom rooms with live confusion radar and timestamped audio quiz seek.</td>
+      </tr>
+      <tr>
+        <td><strong>Manual Note-Taking / ChatGPT</strong></td>
+        <td>Flexible formatting and ad-hoc Q&amp;A.</td>
+        <td>Triggers split-attention during class; copying context into chat disrupts lecture focus.</td>
+        <td>One-click highlight on slide text yields instant analogy + Mermaid.js flowchart in place.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ================= SECTION 3: PROPOSED SOLUTION ================= -->
+  <h1>3. Proposed Solution</h1>
+
+  <h2>3.1 Value Proposition and Case Alignment</h2>
+  <p>
+    Aligned with <strong>Case 1: Smarter Campus and Learning</strong>, EchoLecture reduces learning and accessibility
+    barriers by turning passive, fast-paced lectures into a synchronized, low-cognitive-load collaborative workspace.
+    Instead of replacing the lecturer or adding another disconnected note app, EchoLecture acts as a live multimodal
+    co-pilot that organizes spoken explanations directly beside presentation slides as the class happens.
+  </p>
+
+  <h2>3.2 Solution Scope</h2>
+  <p>
+    The solution focuses on a browser-based collaborative lecture room accessible on laptops and tablets without
+    heavy account onboarding. In scope: dual-mode live slide co-pilot (PDF Sync and Voice Auto-Slide), bilingual
+    Indonesian–English UI and STT auto-correction, real-time AI summarization, highlight-to-flowchart/analogy,
+    anonymous confusion flagging, accessibility reading modes, and a post-lecture 5-question quiz with timestamped
+    audio seek. Out of scope for the hackathon prototype: institutional LMS single sign-on (SSO), multi-lecturer
+    diarization across crowded auditoriums, and offline mobile native binaries.
+  </p>
+
+  <h2>3.3 Main User Journey</h2>
+  <ol>
+    <li><strong>Step 1 — Shared Room Creation (Dual Mode):</strong> A host student (seated near the lecturer) or the lecturer opens a shared room and receives a 6-character Room Code (e.g., <span class="mono">ITB402</span>). The host either uploads a lecture PDF (<em>PDF Sync Co-Pilot Mode</em>) or starts directly in <em>Voice Auto-Slide Mode</em>, where AI generates structured readable slides live from speech alone. Classmates join instantaneously via the code.</li>
+    <li><strong>Step 2 — Live STT, Auto-Correction &amp; Smart Readable Slides:</strong> As the lecturer speaks, streaming STT captures timestamped speech while a phonetic + LLM auto-corrector repairs bilingual technical mishearings (e.g., <span class="mono">"flocar" &rarr; "flowchart"</span>). In PDF mode, keyword-weighted matching auto-scrolls the active page. Simultaneously, Gemini synthesizes a clean <em>Smart Readable Slide</em> (headline, 3–4 bullets, Key Term, Mermaid.js diagram, and AI Study Recommendations) and flashes a visual <em>Exam Alert</em> badge when verbal emphasis cues (e.g., <em>"on the exam"</em>) occur.</li>
+    <li><strong>Step 3 — Interactive Highlighting &amp; Peer Confusion Radar:</strong> Any student can highlight confusing slide or transcript text to generate a plain-language analogy and Mermaid.js flowchart anchored to that slide, optionally listening via accessible AI voice readout. Students can also click <em>Flag Confusing Slide</em> anonymously, updating a live class Confusion Heatmap across slides.</li>
+    <li><strong>Step 4 — Post-Lecture Quiz &amp; One-Click Audio Seek:</strong> Ending the session uploads the lecture audio recording and triggers a 5-question multiple-choice quiz mapped to exact transcript timestamps. Whenever a student misses a question, one click on the timestamp button jumps the audio player directly to the exact second the lecturer explained that concept.</li>
+  </ol>
+
+  <h2>3.4 Distinguishing Features</h2>
+  <ul>
+    <li><strong>Dual Slide Architecture (PDF Sync + Pure Voice Auto-Slide):</strong> Works equally well whether a lecturer provides dense PDF slides beforehand or teaches verbally on a whiteboard.</li>
+    <li><strong>Bilingual Indonesian–English Technical STT Auto-Correction:</strong> Combines Deepgram Nova-2 keyword boosting, an instant phonetic tech-term fixer, and Gemini context proofreading so mixed-language STEM lectures stay accurate.</li>
+    <li><strong>Neurodivergent &amp; DHH Accessibility Pack:</strong> Built-in <em>Calm Focus Mode</em> (removes visual clutter), <em>Bionic Reading</em> (anchors eye fixation), <em>DHH Exam Alert</em> badges, and expressive neural TTS readout for auditory review.</li>
+    <li><strong>Actionable AI Slide Recommendations:</strong> Each slide surfaces prerequisite concepts, a suggested question to ask the lecturer in real time, and follow-up study keywords.</li>
+  </ul>
+
+  <!-- ================= SECTION 4: TECHNICAL DESIGN ================= -->
+  <h1>4. Technical Design</h1>
+
+  <h2>4.1 System Architecture and Data Flow</h2>
+  <p>
+    EchoLecture uses a decoupled full-stack web architecture built on Next.js App Router, Supabase managed backend
+    services, real-time speech APIs, and Google Gemini multimodal models. All classroom state synchronizes across
+    connected students through Supabase Realtime subscriptions with a local <span class="mono">BroadcastChannel</span>
+    backup for reliable single-machine multi-tab testing.
+  </p>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 700 256" width="100%" xmlns="http://www.w3.org/2000/svg" style="max-width:650px; height:auto;">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000" />
+        </marker>
+      </defs>
+
+      <!-- Host Box -->
+      <rect x="10" y="14" width="175" height="90" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+      <text x="97" y="33" text-anchor="middle" font-size="10.2" font-weight="700" font-family="Segoe UI, Arial">Host / Lecturer Browser</text>
+      <text x="97" y="49" text-anchor="middle" font-size="8.8" font-family="Segoe UI, Arial">Mic + MediaRecorder</text>
+      <text x="97" y="63" text-anchor="middle" font-size="8.8" font-family="Segoe UI, Arial">PDF.js Page Extractor</text>
+      <text x="97" y="77" text-anchor="middle" font-size="8.8" font-family="Segoe UI, Arial">Deepgram / Web Speech STT</text>
+      <text x="97" y="91" text-anchor="middle" font-size="8.8" font-family="Segoe UI, Arial">Phonetic Auto-Corrector</text>
+
+      <!-- Student Box -->
+      <rect x="10" y="146" width="175" height="92" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+      <text x="97" y="165" text-anchor="middle" font-size="10.2" font-weight="700" font-family="Segoe UI, Arial">Student Client Browser</text>
+      <text x="97" y="182" text-anchor="middle" font-size="8.8" font-family="Segoe UI, Arial">Auto-Synced Slide &amp; Digest</text>
+      <text x="97" y="196" text-anchor="middle" font-size="8.8" font-family="Segoe UI, Arial">Highlight &rarr; Mermaid.js</text>
+      <text x="97" y="210" text-anchor="middle" font-size="8.8" font-family="Segoe UI, Arial">Calm / Bionic / TTS Mode</text>
+      <text x="97" y="224" text-anchor="middle" font-size="8.8" font-family="Segoe UI, Arial">Quiz + Audio Timestamp Seek</text>
+
+      <!-- Next.js API Layer (ends at y=166 so corridor y=178..244 is completely clear) -->
+      <rect x="248" y="20" width="194" height="146" fill="#f5f5f5" stroke="#000000" stroke-width="1.5" />
+      <text x="345" y="39" text-anchor="middle" font-size="10.2" font-weight="700" font-family="Segoe UI, Arial">Next.js 15 App &amp; AI Routes</text>
+      <line x1="260" y1="47" x2="430" y2="47" stroke="#000000" stroke-width="0.8" />
+      <text x="345" y="64" text-anchor="middle" font-size="8.8" font-family="Consolas, monospace">/api/ai/auto-slide</text>
+      <text x="345" y="77" text-anchor="middle" font-size="8.2" font-family="Segoe UI, Arial">(Proofread + Summary + Recs)</text>
+      <text x="345" y="95" text-anchor="middle" font-size="8.8" font-family="Consolas, monospace">/api/ai/explain-highlight</text>
+      <text x="345" y="108" text-anchor="middle" font-size="8.2" font-family="Segoe UI, Arial">(Analogy + Mermaid Flowchart)</text>
+      <text x="345" y="126" text-anchor="middle" font-size="8.8" font-family="Consolas, monospace">/api/ai/generate-quiz</text>
+      <text x="345" y="139" text-anchor="middle" font-size="8.2" font-family="Segoe UI, Arial">(5 Qs + Timestamp Mapping)</text>
+      <text x="345" y="156" text-anchor="middle" font-size="8.8" font-family="Consolas, monospace">/api/ai/tts</text>
+
+      <!-- Gemini AI Box -->
+      <rect x="505" y="14" width="185" height="90" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+      <text x="597" y="34" text-anchor="middle" font-size="10.2" font-weight="700" font-family="Segoe UI, Arial">Google Gemini API</text>
+      <text x="597" y="51" text-anchor="middle" font-size="8.8" font-family="Segoe UI, Arial">gemini-flash-lite-latest</text>
+      <text x="597" y="64" text-anchor="middle" font-size="8.2" font-family="Segoe UI, Arial">(Structured JSON Output)</text>
+      <text x="597" y="81" text-anchor="middle" font-size="8.8" font-family="Segoe UI, Arial">gemini-3.8-flash-lite-tts</text>
+      <text x="597" y="94" text-anchor="middle" font-size="8.2" font-family="Segoe UI, Arial">(WAV Neural Audio)</text>
+
+      <!-- Supabase Cloud Box -->
+      <rect x="505" y="146" width="185" height="92" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+      <text x="597" y="165" text-anchor="middle" font-size="10.2" font-weight="700" font-family="Segoe UI, Arial">Supabase Cloud</text>
+      <text x="597" y="182" text-anchor="middle" font-size="8.8" font-family="Segoe UI, Arial">PostgreSQL + pgvector + RLS</text>
+      <text x="597" y="196" text-anchor="middle" font-size="8.8" font-family="Segoe UI, Arial">Realtime (5 Tables Sync)</text>
+      <text x="597" y="210" text-anchor="middle" font-size="8.8" font-family="Segoe UI, Arial">Storage: lecture-media</text>
+      <text x="597" y="224" text-anchor="middle" font-size="8.8" font-family="Segoe UI, Arial">RPC: increment_slide_confusion</text>
+
+      <!-- Clean Non-Overlapping Arrows -->
+      <!-- Host -> Next.js -->
+      <line x1="185" y1="54" x2="246" y2="66" stroke="#000000" stroke-width="1.3" marker-end="url(#arrow)" />
+      <!-- Student -> Next.js -->
+      <line x1="185" y1="164" x2="246" y2="142" stroke="#000000" stroke-width="1.3" marker-end="url(#arrow)" />
+      <!-- Next.js <-> Gemini -->
+      <line x1="442" y1="54" x2="503" y2="54" stroke="#000000" stroke-width="1.3" marker-end="url(#arrow)" />
+      <line x1="503" y1="70" x2="442" y2="70" stroke="#000000" stroke-width="1.3" marker-end="url(#arrow)" />
+      <!-- Host -> Supabase routed cleanly underneath Next.js box -->
+      <path d="M 185 88 L 214 88 L 214 192 L 503 192" fill="none" stroke="#000000" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow)" />
+      <text x="345" y="186" text-anchor="middle" font-size="8.2" font-family="Segoe UI, Arial" fill="#222222">Write Slides, Transcripts, PDF &amp; Audio</text>
+      <!-- Supabase -> Student Realtime Sync -->
+      <line x1="505" y1="216" x2="187" y2="216" stroke="#000000" stroke-width="1.3" marker-end="url(#arrow)" />
+      <text x="345" y="230" text-anchor="middle" font-size="8.2" font-family="Segoe UI, Arial" fill="#222222">Supabase Realtime Sync &amp; Confusion RPC</text>
+    </svg>
+    <div class="diagram-caption">Figure 1. EchoLecture Real-Time Multimodal Architecture and Data Synchronization Flow.</div>
+  </div>
+
+  <h2>4.2 Technology Stack and Component Rationale</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:22%;">Layer</th>
+        <th style="width:28%;">Selected Technology</th>
+        <th style="width:50%;">Engineering Rationale</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Frontend &amp; API</strong></td>
+        <td>Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS</td>
+        <td>Unified SSR/client architecture with server-side API route handlers protecting secret AI keys and clean responsive styling.</td>
+      </tr>
+      <tr>
+        <td><strong>PDF &amp; Visuals</strong></td>
+        <td>PDF.js (<span class="mono">pdfjs-dist</span>), Mermaid.js</td>
+        <td>Client-side PDF canvas rendering and page text extraction using a local worker (<span class="mono">/pdf.worker.min.mjs</span>); live SVG diagram rendering from AI-generated syntax.</td>
+      </tr>
+      <tr>
+        <td><strong>Speech-to-Text</strong></td>
+        <td>Deepgram Nova-2 WebSocket + Web Speech API + <span class="mono">MediaRecorder</span></td>
+        <td>Low-latency streaming transcription with keyword boosting (<span class="mono">flowchart:3</span>, <span class="mono">Dijkstra:3</span>), automatic browser fallback, and WebM recording for exact quiz seeking.</td>
+      </tr>
+      <tr>
+        <td><strong>AI &amp; Voice</strong></td>
+        <td>Google Gemini (<span class="mono">@google/genai</span>): <span class="mono">gemini-flash-lite-latest</span> &amp; <span class="mono">gemini-3.8-flash-lite-tts</span></td>
+        <td>Structured JSON output for slide summaries, analogies, flowcharts, and timestamped quizzes, plus resilient model cascade and neural WAV TTS readout.</td>
+      </tr>
+      <tr>
+        <td><strong>Database &amp; Realtime</strong></td>
+        <td>Supabase (PostgreSQL, <span class="mono">pgvector</span>, Realtime, Storage)</td>
+        <td>Managed schema with Row-Level Security (RLS), live room broadcasting across 5 tables, atomic confusion-counter RPC, and public media storage for lecture PDFs/audio.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>4.3 Data Model and Data Sources</h2>
+  <p>
+    The PostgreSQL database (hosted in <span class="mono">ap-southeast-1</span>) stores five normalized tables with
+    Row-Level Security enabled: <span class="mono">rooms</span> (room code, mode, language, active slide, PDF/audio URLs),
+    <span class="mono">slides</span> (raw text, smart title, summary bullets, key term, recommendations, Mermaid syntax,
+    exam flag, confusion count, timestamp, and a 768-dim <span class="mono">vector</span> column),
+    <span class="mono">transcript_segments</span> (horizontally indexed by <span class="mono">room_id, start_sec</span>),
+    <span class="mono">highlight_explanations</span>, and <span class="mono">quizzes</span>.
+  </p>
+  <p>
+    <strong>Data Sources &amp; Synthetic Transparency:</strong> During live classroom sessions, all data originates
+    strictly from user-uploaded PDFs and real-time host microphone audio. For demonstration and evaluation without a
+    live lecturer, EchoLecture includes a clearly labeled <em>1-Click Live Demo Simulator</em> using synthetic
+    Computer Science lecture scripts (Dijkstra's Algorithm) in Indonesian and English.
+  </p>
+
+  <!-- ================= SECTION 5: DEVELOPMENT PLAN ================= -->
+  <h1>5. Development Plan</h1>
+
+  <h2>5.1 Current Prototype Progress (Honest Status)</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:32%;">Module / Feature</th>
+        <th style="width:18%;">Status</th>
+        <th style="width:50%;">Implementation Details</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Supabase Schema, Realtime &amp; Storage</td>
+        <td><strong>Completed</strong></td>
+        <td>5 tables, <span class="mono">vector</span> extension, RLS policies, Realtime publication, <span class="mono">increment_slide_confusion</span> RPC, and <span class="mono">lecture-media</span> bucket verified live.</td>
+      </tr>
+      <tr>
+        <td>Dual-Mode Room (PDF Sync + Auto-Slide)</td>
+        <td><strong>Completed</strong></td>
+        <td>Room code lobby, PDF upload &amp; text extraction, keyword-weighted slide matching with hysteresis, and real-time AI Smart Readable Slide tabs.</td>
+      </tr>
+      <tr>
+        <td>Bilingual STT + Auto-Correction &amp; TTS</td>
+        <td><strong>Completed</strong></td>
+        <td>Deepgram Nova-2 + Web Speech fallback, phonetic + Gemini technical term correction, DHH Exam Alert, and Gemini neural TTS playback.</td>
+      </tr>
+      <tr>
+        <td>Highlight Analogy, Heatmap &amp; 5-Q Quiz</td>
+        <td><strong>Completed</strong></td>
+        <td>Highlight-to-Mermaid.js generator, anonymous Confusion Heatmap, Markdown note export, and 5-question quiz with timestamped audio seek.</td>
+      </tr>
+      <tr>
+        <td>Judge Demo Simulator</td>
+        <td><strong>Simulated</strong></td>
+        <td>Uses synthetic bilingual CS lecture script and TTS audio fallback when no microphone audio blob is recorded.</td>
+      </tr>
+      <tr>
+        <td><span class="mono">pgvector</span> Semantic Embedding Search</td>
+        <td><strong>Planned (Final Day)</strong></td>
+        <td>Column and extension exist in PostgreSQL; currently using local keyword-weighted matching pending embedding ingestion pipeline.</td>
+      </tr>
+      <tr>
+        <td>20-Student Live Classroom Trial</td>
+        <td><strong>Planned</strong></td>
+        <td>Structured trial protocol ready; not yet executed prior to semifinal submission.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>5.2 Roadmap Aligned with STACK 2026 Timeline</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:24%;">Timeline Window</th>
+        <th style="width:24%;">Stage</th>
+        <th style="width:52%;">Planned Deliverables &amp; Milestones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Completed (Nov 2026)</strong></td>
+        <td>Semifinal Prototype</td>
+        <td>Core full-stack Next.js + Supabase prototype, dual PDF/Auto-Slide workflow, STT auto-correction, bilingual UI, and semifinal proposal/video.</td>
+      </tr>
+      <tr>
+        <td><strong>7–16 Dec 2026</strong></td>
+        <td>Product Improvement</td>
+        <td>Deploy production web build, run pilot usability tests with undergraduate peers, harden Deepgram audio streaming on campus Wi-Fi, and refine mobile layout.</td>
+      </tr>
+      <tr>
+        <td><strong>19 Dec 2026</strong></td>
+        <td>Final Day Build Session</td>
+        <td>Execute 3 substantive Final Day build tasks (detailed below), finalize commit tag &amp; README changelog, and deliver live 10-minute pitch + demo.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>5.3 Planned Final Day Substantive Tasks</h2>
+  <ol>
+    <li><strong>Hybrid <span class="mono">pgvector</span> + Keyword Slide Matching:</strong> Populate the <span class="mono">slides.embedding</span> column via <span class="mono">gemini-embedding-001</span> on PDF upload so noisy or paraphrased spoken explanations match slides semantically even when exact keywords differ.</li>
+    <li><strong>Host Room Lock &amp; Lecturer Post-Class Analytics Panel:</strong> Add lightweight host session verification (preventing unauthorized role switching) and a dedicated summary view showing top confused slides alongside aggregated quiz miss rates per slide.</li>
+    <li><strong>Scanned-PDF Vision Fallback &amp; Flashcard Export:</strong> Route image-only PDF pages to Gemini multimodal vision extraction and add printable PDF/Anki flashcard export alongside the existing Markdown study pack.</li>
+  </ol>
+
+  <!-- ================= SECTION 6: VALIDATION AND IMPACT ================= -->
+  <h1>6. Validation and Impact</h1>
+
+  <h2>6.1 Early Technical Verification Conducted</h2>
+  <p>
+    Before submitting this semifinal proposal, the team verified the working prototype through automated build and
+    live integration checks rather than unverified assumptions:
+  </p>
+  <ul>
+    <li><strong>Static Type &amp; Build Verification:</strong> <span class="mono">npx tsc --noEmit</span> and <span class="mono">npm run build</span> completed with exit code <span class="mono">0</span> across all 9 static and dynamic Next.js routes.</li>
+    <li><strong>Live AI &amp; Auto-Correction Integration Test:</strong> Sending Indonesian-accented STT errors (<span class="mono">"hari ini kita bahas flocar dan binari tri di slaid kedua secara ril taim"</span>) to <span class="mono">/api/ai/auto-slide</span> returned a clean corrected transcript (<span class="mono">"flowchart"</span>, <span class="mono">"binary tree"</span>, <span class="mono">"slide"</span>, <span class="mono">"real-time"</span>) and structured slide JSON from <span class="mono">gemini-flash-lite-latest</span> in ~2.1 seconds.</li>
+    <li><strong>Live Database, RPC &amp; Storage Verification:</strong> Confirmed real reads/writes to Supabase PostgreSQL, atomic increment via <span class="mono">increment_slide_confusion</span>, file uploads to <span class="mono">lecture-media</span>, and zero security lints via Supabase Security Advisors.</li>
+    <li><strong>Neural Audio TTS Check:</strong> Verified <span class="mono">/api/ai/tts</span> generating valid <span class="mono">audio/wav</span> payloads via <span class="mono">gemini-3.8-flash-lite-tts</span> (~3.9 seconds) with automatic Web Speech API fallback.</li>
+  </ul>
+
+  <h2>6.2 Planned User Validation Protocol &amp; Expected Benefits</h2>
+  <p>
+    During the Product Improvement window (7–16 December 2026), we plan to run a structured <strong>one-week pilot
+    trial with 20 undergraduate students</strong> (including volunteers who self-report high lecture cognitive load)
+    split across a control session (standard PDF + manual notes) and an EchoLecture session. We will measure:
+    (1) post-lecture review time required to answer five comprehension questions (targeting a <strong>30% reduction</strong>
+    compared to baseline), (2) comprehension quiz scores, (3) qualitative cognitive load via a short NASA-TLX survey,
+    and (4) accuracy of auto-scroll and technical term auto-correction in real classroom acoustics.
+  </p>
+
+  <h2>6.3 Risks, Privacy, and Sustainability</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:22%;">Dimension</th>
+        <th style="width:36%;">Identified Risk / Concern</th>
+        <th style="width:42%;">Mitigation &amp; Design Control</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Classroom Acoustics</strong></td>
+        <td>Background chatter degrades live transcription and triggers false slide jumps.</td>
+        <td>Front-row host microphone placement, Deepgram Nova-2 keyword boosting, and hysteresis threshold in <span class="mono">slideMatcher.ts</span>.</td>
+      </tr>
+      <tr>
+        <td><strong>AI Latency / Outages</strong></td>
+        <td>High API demand (<span class="mono">503</span>) or campus Wi-Fi instability during live class.</td>
+        <td>Multi-model Gemini cascade, browser Web Speech API fallback, and deterministic local summarizer/fallback so classes never stall.</td>
+      </tr>
+      <tr>
+        <td><strong>Privacy &amp; Consent</strong></td>
+        <td>Lecturer voice recording consent and student anonymity when flagging confusion.</td>
+        <td>Zero student PII required (anonymous Room Codes &amp; flags), server-side API keys, explicit recording indicator, and planned auto-expiry of lecture audio after review.</td>
+      </tr>
+      <tr>
+        <td><strong>Sustainability</strong></td>
+        <td>Recurring AI and cloud hosting expenses for student organizations.</td>
+        <td>Uses lightweight Flash Lite models (low token cost per 1-hour lecture), Supabase free-tier compatible storage, and open deployment path for campus IT or LMS plugins.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ================= SECTION 7: REFERENCES & DECLARATION (EXCLUDED FROM 10-PAGE LIMIT) ================= -->
+  <div class="page-break"></div>
+  <h1 class="first-section">7. References, Third-Party Resources, and AI Disclosure</h1>
+
+  <h2>7.1 Third-Party Frameworks, Libraries, and APIs</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:28%;">Resource</th>
+        <th style="width:24%;">License / Provider</th>
+        <th style="width:48%;">Role in EchoLecture</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Next.js 15, React 19, Tailwind CSS</td>
+        <td>MIT (Vercel / Meta / Tailwind Labs)</td>
+        <td>Full-stack web application framework, UI rendering, and accessible responsive styling.</td>
+      </tr>
+      <tr>
+        <td>PDF.js (<span class="mono">pdfjs-dist</span>) &amp; Mermaid.js</td>
+        <td>Apache-2.0 / MIT</td>
+        <td>In-browser PDF slide rendering/text extraction and automated SVG flowchart visualization.</td>
+      </tr>
+      <tr>
+        <td>Supabase (<span class="mono">@supabase/supabase-js</span>)</td>
+        <td>Apache-2.0 / Managed Cloud</td>
+        <td>PostgreSQL database, <span class="mono">pgvector</span> extension, Realtime room sync, and Storage for PDF/audio files.</td>
+      </tr>
+      <tr>
+        <td>Google Gemini API (<span class="mono">@google/genai</span>)</td>
+        <td>Google AI Developer API</td>
+        <td>Slide summarization, transcript proofreading, analogy/flowchart generation, quiz synthesis, and neural TTS.</td>
+      </tr>
+      <tr>
+        <td>Deepgram Streaming API</td>
+        <td>Deepgram API</td>
+        <td>Optional low-latency streaming speech-to-text with domain keyword boosting (browser Web Speech API as fallback).</td>
+      </tr>
+      <tr>
+        <td>Lucide React &amp; Google Fonts</td>
+        <td>ISC / SIL Open Font License</td>
+        <td>UI icons and readable typography (Plus Jakarta Sans, Fredoka).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>7.2 Disclosure of Material AI Assistance</h2>
+  <div class="callout">
+    In accordance with STACK 2026 Technology and AI Usage rules, we disclose all material AI assistance used in this project:
+    <ul style="margin-top:6px; margin-bottom:0;">
+      <li><strong>In-Product Runtime AI:</strong> Google Gemini (<span class="mono">gemini-flash-lite-latest</span>, <span class="mono">gemini-3.8-flash-lite-tts</span>) and Deepgram Nova-2 power live speech transcription, contextual auto-correction, slide summarization, analogy/flowchart generation, neural TTS playback, and post-lecture quiz synthesis.</li>
+      <li><strong>Development &amp; Documentation Assistant:</strong> The Google Antigravity AI coding assistant was used during prototyping to accelerate Next.js boilerplate scaffolding, TypeScript debugging, Supabase SQL migration authoring, and editorial structuring of this proposal. All problem framing, architectural choices, live API testing, code review, and validation planning were directed, verified, and owned by the registered team members.</li>
+    </ul>
+  </div>
+
+  <h2>7.3 Academic References</h2>
+  <ol>
+    <li>Sweller, J., Ayres, P., &amp; Kalyuga, S. (2011). <em>Cognitive Load Theory (Split-Attention Effect in Multimedia Instruction)</em>. Springer Science+Business Media. https://doi.org/10.1007/978-1-4419-8126-4</li>
+    <li>Wald, M. (2006). Creating Accessible Educational Multimedia through Editing Automatic Speech Recognition Captioning in Real Time. <em>Interactive Technology and Smart Education</em>, 3(2), 131–141. https://doi.org/10.1108/17415650680000058</li>
+  </ol>
+
+  <!-- ================= APPENDIX: DECLARATION OF ORIGINALITY ================= -->
+  <div class="page-break"></div>
+  <h1 class="first-section">Declaration Of Originality</h1>
+
+  <p style="margin-top: 14px; line-height: 1.45; font-weight: 400;">
+    I, the undersigned, as the Team Leader of Ini di isi apa?, hereby declare on behalf of
+    all registered team members that the project entitled &quot;EchoLecture: Real-Time
+    Multimodal Lecture Co-Pilot for Accessible and Collaborative Campus Learning&quot;,
+    submitted to STACK 2026 organized by GDGoC ITB, is our original work, developed
+    specifically for this competition. We affirm that this project is not copied from, adapted
+    from, or repackaged from any existing project or previous competition submission. All
+    substantive aspects of the proposed solution and its development have been carried
+    out by the registered team members. Any third-party resources, including frameworks,
+    libraries, APIs, datasets, or general-purpose templates, have been used with appropriate
+    permissions and acknowledgments. Furthermore, any material AI assistance has been
+    properly disclosed in the proposal and product README, including the tools used and
+    their respective roles. We also confirm that all information regarding research, testing,
+    development progress, and individual contributions is presented accurately and truthfully.
+  </p>
+
+  <div style="margin-top: 32px; line-height: 1.5; font-weight: 400;">
+    <p style="text-align: left; margin-bottom: 6px; font-weight: 400;">Surabaya, 27 November 2026</p>
+    <p style="text-align: left; margin-bottom: 0; font-weight: 400;">Team Leader,</p>
+
+    <!-- Signature space -->
+    <div style="height: 78px;"></div>
+
+    <p style="text-align: left; margin-bottom: 4px; font-weight: 400;">Syah Albani</p>
+    <p style="text-align: left; margin-bottom: 0; font-weight: 400;">23030214012 &ndash; Universitas Negeri Surabaya</p>
+  </div>
+
+</body>
+</html>
